@@ -1,0 +1,164 @@
+[
+    {
+        "team_number": 1,
+        "team_size": 5,
+        "members": [
+            {
+                "name": "Vikram Malhotra",
+                "skills": [
+                    "Python",
+                    "C++",
+                    "Cybersecurity",
+                    "Cloud Computing"
+                ],
+                "preferred_roles": [
+                    "Project Manager",
+                    "Backend Developer"
+                ],
+                "experience_level": 4,
+                "work_preference": "Hybrid"
+            },
+            {
+                "name": "Aditi Sharma",
+                "skills": [
+                    "Python",
+                    "SQL",
+                    "Machine Learning",
+                    "Git/GitHub"
+                ],
+                "preferred_roles": [
+                    "ML Engineer",
+                    "Data Analyst"
+                ],
+                "experience_level": 3,
+                "work_preference": "Hybrid"
+            },
+            {
+                "name": "Priya Verma",
+                "skills": [
+                    "Machine Learning",
+                    "Python",
+                    "Data Science",
+                    "SQL"
+                ],
+                "preferred_roles": [
+                    "ML Engineer",
+                    "Presenter"
+                ],
+                "experience_level": 3,
+                "work_preference": "Remote"
+            },
+            {
+                "name": "Shubham Choudhary",
+                "skills": [
+                    "Python",
+                    "Java",
+                    "Node.js",
+                    "SQL"
+                ],
+                "preferred_roles": [
+                    "Backend Developer",
+                    "DevOps"
+                ],
+                "experience_level": 3,
+                "work_preference": "Hybrid"
+            },
+            {
+                "name": "Ananya Desai",
+                "skills": [
+                    "Flutter",
+                    "UI/UX Design",
+                    "HTML/CSS",
+                    "JavaScript"
+                ],
+                "preferred_roles": [
+                    "UI/UX Designer",
+                    "Frontend Developer"
+                ],
+                "experience_level": 2,
+                "work_preference": "Hybrid"
+            }
+        ]
+    },
+    {
+        "team_number": 2,
+        "team_size": 5,
+        "members": [
+            {
+                "name": "Ayman Khan",
+                "skills": [
+                    "JavaScript",
+                    "React",
+                    "HTML/CSS",
+                    "UI/UX Design"
+                ],
+                "preferred_roles": [
+                    "Frontend Developer",
+                    "UI/UX Designer"
+                ],
+                "experience_level": 2,
+                "work_preference": "In-Person"
+            },
+            {
+                "name": "Sargam Singh",
+                "skills": [
+                    "Python",
+                    "Flutter",
+                    "Git/GitHub",
+                    "Data Science"
+                ],
+                "preferred_roles": [
+                    "Full Stack Developer",
+                    "Presenter"
+                ],
+                "experience_level": 2,
+                "work_preference": "In-Person"
+            },
+            {
+                "name": "Janya Suri",
+                "skills": [
+                    "C++",
+                    "Java",
+                    "Cybersecurity",
+                    "SQL"
+                ],
+                "preferred_roles": [
+                    "Backend Developer",
+                    "Project Manager"
+                ],
+                "experience_level": 4,
+                "work_preference": "Remote"
+            },
+            {
+                "name": "Kabir Mehta",
+                "skills": [
+                    "Node.js",
+                    "Cloud Computing",
+                    "Git/GitHub",
+                    "SQL"
+                ],
+                "preferred_roles": [
+                    "Backend Developer",
+                    "DevOps"
+                ],
+                "experience_level": 3,
+                "work_preference": "In-Person"
+            },
+            {
+                "name": "Rohan Gupta",
+                "skills": [
+                    "JavaScript",
+                    "HTML/CSS",
+                    "UI/UX Design",
+                    "React"
+                ],
+                "preferred_roles": [
+                    "Frontend Developer",
+                    "UI/UX Designer"
+                ],
+                "experience_level": 1,
+                "work_preference": "Hybrid"
+            }
+        ]
+    }
+]

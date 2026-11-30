@@ -1,0 +1,262 @@
+[
+    {
+        "name": "Aditi Sharma",
+        "skills": [
+            "Python",
+            "SQL",
+            "Machine Learning",
+            "Git/GitHub"
+        ],
+        "interests": [
+            "AI/ML",
+            "Data Analytics"
+        ],
+        "experience_level": 3,
+        "preferred_roles": [
+            "ML Engineer",
+            "Data Analyst"
+        ],
+        "work_preference": "Hybrid",
+        "quiz_scores": {
+            "communication": 0.85,
+            "problem_solving": 0.9,
+            "leadership": 0.8,
+            "work_habits": 0.85,
+            "collaboration": 0.9
+        }
+    },
+    {
+        "name": "Shubham Choudhary",
+        "skills": [
+            "Python",
+            "Java",
+            "Node.js",
+            "SQL"
+        ],
+        "interests": [
+            "Web Development",
+            "Cloud Solutions"
+        ],
+        "experience_level": 3,
+        "preferred_roles": [
+            "Backend Developer",
+            "DevOps"
+        ],
+        "work_preference": "Hybrid",
+        "quiz_scores": {
+            "communication": 0.8,
+            "problem_solving": 0.85,
+            "leadership": 0.75,
+            "work_habits": 0.8,
+            "collaboration": 0.85
+        }
+    },
+    {
+        "name": "Ayman Khan",
+        "skills": [
+            "JavaScript",
+            "React",
+            "HTML/CSS",
+            "UI/UX Design"
+        ],
+        "interests": [
+            "Web Development",
+            "Mobile Apps"
+        ],
+        "experience_level": 2,
+        "preferred_roles": [
+            "Frontend Developer",
+            "UI/UX Designer"
+        ],
+        "work_preference": "In-Person",
+        "quiz_scores": {
+            "communication": 0.9,
+            "problem_solving": 0.7,
+            "leadership": 0.6,
+            "work_habits": 0.75,
+            "collaboration": 0.95
+        }
+    },
+    {
+        "name": "Sargam Singh",
+        "skills": [
+            "Python",
+            "Flutter",
+            "Git/GitHub",
+            "Data Science"
+        ],
+        "interests": [
+            "Mobile Apps",
+            "Open Source"
+        ],
+        "experience_level": 2,
+        "preferred_roles": [
+            "Full Stack Developer",
+            "Presenter"
+        ],
+        "work_preference": "In-Person",
+        "quiz_scores": {
+            "communication": 0.85,
+            "problem_solving": 0.75,
+            "leadership": 0.65,
+            "work_habits": 0.8,
+            "collaboration": 0.8
+        }
+    },
+    {
+        "name": "Janya Suri",
+        "skills": [
+            "C++",
+            "Java",
+            "Cybersecurity",
+            "SQL"
+        ],
+        "interests": [
+            "Cybersecurity",
+            "IoT"
+        ],
+        "experience_level": 4,
+        "preferred_roles": [
+            "Backend Developer",
+            "Project Manager"
+        ],
+        "work_preference": "Remote",
+        "quiz_scores": {
+            "communication": 0.75,
+            "problem_solving": 0.95,
+            "leadership": 0.9,
+            "work_habits": 0.85,
+            "collaboration": 0.7
+        }
+    },
+    {
+        "name": "Rohan Gupta",
+        "skills": [
+            "JavaScript",
+            "HTML/CSS",
+            "UI/UX Design",
+            "React"
+        ],
+        "interests": [
+            "Web Development",
+            "Game Development"
+        ],
+        "experience_level": 1,
+        "preferred_roles": [
+            "Frontend Developer",
+            "UI/UX Designer"
+        ],
+        "work_preference": "Hybrid",
+        "quiz_scores": {
+            "communication": 0.7,
+            "problem_solving": 0.6,
+            "leadership": 0.4,
+            "work_habits": 0.65,
+            "collaboration": 0.8
+        }
+    },
+    {
+        "name": "Priya Verma",
+        "skills": [
+            "Machine Learning",
+            "Python",
+            "Data Science",
+            "SQL"
+        ],
+        "interests": [
+            "AI/ML",
+            "Data Analytics"
+        ],
+        "experience_level": 3,
+        "preferred_roles": [
+            "ML Engineer",
+            "Presenter"
+        ],
+        "work_preference": "Remote",
+        "quiz_scores": {
+            "communication": 0.9,
+            "problem_solving": 0.8,
+            "leadership": 0.7,
+            "work_habits": 0.75,
+            "collaboration": 0.85
+        }
+    },
+    {
+        "name": "Kabir Mehta",
+        "skills": [
+            "Node.js",
+            "Cloud Computing",
+            "Git/GitHub",
+            "SQL"
+        ],
+        "interests": [
+            "Cloud Solutions",
+            "Blockchain"
+        ],
+        "experience_level": 3,
+        "preferred_roles": [
+            "Backend Developer",
+            "DevOps"
+        ],
+        "work_preference": "In-Person",
+        "quiz_scores": {
+            "communication": 0.65,
+            "problem_solving": 0.85,
+            "leadership": 0.5,
+            "work_habits": 0.9,
+            "collaboration": 0.75
+        }
+    },
+    {
+        "name": "Ananya Desai",
+        "skills": [
+            "Flutter",
+            "UI/UX Design",
+            "HTML/CSS",
+            "JavaScript"
+        ],
+        "interests": [
+            "Mobile Apps",
+            "Web Development"
+        ],
+        "experience_level": 2,
+        "preferred_roles": [
+            "UI/UX Designer",
+            "Frontend Developer"
+        ],
+        "work_preference": "Hybrid",
+        "quiz_scores": {
+            "communication": 0.8,
+            "problem_solving": 0.7,
+            "leadership": 0.55,
+            "work_habits": 0.7,
+            "collaboration": 0.9
+        }
+    },
+    {
+        "name": "Vikram Malhotra",
+        "skills": [
+            "Python",
+            "C++",
+            "Cybersecurity",
+            "Cloud Computing"
+        ],
+        "interests": [
+            "Cybersecurity",
+            "Cloud Solutions"
+        ],
+        "experience_level": 4,
+        "preferred_roles": [
+            "Project Manager",
+            "Backend Developer"
+        ],
+        "work_preference": "Hybrid",
+        "quiz_scores": {
+            "communication": 0.85,
+            "problem_solving": 0.9,
+            "leadership": 0.85,
+            "work_habits": 0.9,
+            "collaboration": 0.8
+        }
+    }
+]
