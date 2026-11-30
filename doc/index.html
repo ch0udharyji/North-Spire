@@ -1,0 +1,942 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NorthSpire — Technical Documentation</title>
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem("northspireDocsTheme");
+        if (t === "light" || t === "dark") {
+          document.documentElement.setAttribute("data-theme", t);
+        } else if (window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches) {
+          document.documentElement.setAttribute("data-theme", "light");
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Sticky Top Navigation Bar -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div style="display:flex;align-items:center;gap:10px;">
+        <button id="menu-toggle" class="icon-btn menu-btn" type="button" aria-label="Toggle navigation menu">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+          </svg>
+        </button>
+        <a class="brand" href="#overview">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
+              <polygon points="12,2 22,20 15.5,20 12,13 8.5,20 2,20"/>
+            </svg>
+          </span>
+          <span>NorthSpire</span>
+          <span class="docs-badge">v1.0</span>
+        </a>
+      </div>
+
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#overview">Overview</a>
+        <a href="#architecture">Architecture</a>
+        <a href="#modules">Modules</a>
+        <a href="#playground">Playground</a>
+        <a href="#cli-showcase">CLI Output</a>
+        <a href="#verification">Tests</a>
+        <a href="#team">Team</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button id="open-search" class="search-btn" type="button" aria-label="Search documentation">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+          </svg>
+          <span>Search docs...</span>
+          <span class="kbd">Ctrl K</span>
+        </button>
+
+        <button id="theme-toggle" class="icon-btn" type="button" aria-label="Toggle light or dark theme">
+          <svg id="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <circle cx="12" cy="12" r="5"/>
+            <line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+            <line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+          </svg>
+          <svg id="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="display:none;">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+        </button>
+
+        <a class="cta-pill" href="NorthSpire%20Project%20Report.pdf" target="_blank" rel="noopener">
+          <span class="cta-full">Report </span><span>PDF</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Clean 2-Column Layout (Single Left Sidebar + Content) -->
+  <div class="shell">
+
+    <aside id="sidebar" class="sidebar" aria-label="Documentation navigation">
+      <div class="side-group">
+        <div class="side-title">Getting Started</div>
+        <a class="side-link active" href="#overview">Introduction</a>
+        <a class="side-link" href="#quickstart">Quick Start &amp; CLI</a>
+        <a class="side-link" href="#structure">File Structure</a>
+      </div>
+
+      <div class="side-group">
+        <div class="side-title">System Design</div>
+        <a class="side-link" href="#architecture">Four-Layer Architecture</a>
+        <a class="side-link" href="#flowchart">Control Flowchart</a>
+        <a class="side-link" href="#schemas">Data Schema &amp; JSON</a>
+      </div>
+
+      <div class="side-group">
+        <div class="side-title">Engine &amp; API</div>
+        <a class="side-link" href="#modules">Python Module Reference</a>
+        <a class="side-link" href="#scoring">Matching &amp; Set Math</a>
+        <a class="side-link" href="#playground">Score Playground</a>
+      </div>
+
+      <div class="side-group">
+        <div class="side-title">Verification &amp; Team</div>
+        <a class="side-link" href="#cli-showcase">Live CLI Showcase</a>
+        <a class="side-link" href="#verification">Automated Tests</a>
+        <a class="side-link" href="#team">Contributors &amp; Roadmap</a>
+      </div>
+    </aside>
+
+    <!-- Main Documentation Column -->
+    <main class="main">
+
+      <!-- Section 1: Overview -->
+      <section id="overview" class="doc-section" data-sec>
+        <div class="hero">
+          <span class="hero-corner hc-tl" aria-hidden="true">+</span>
+          <span class="hero-corner hc-tr" aria-hidden="true">+</span>
+          <span class="hero-corner hc-bl" aria-hidden="true">+</span>
+          <span class="hero-corner hc-br" aria-hidden="true">+</span>
+
+          <div class="hero-split">
+            <div>
+              <div class="hero-eyebrow">Bennett University &middot; 2026CSAE100 &middot; Section S-33</div>
+              <h1>NorthSpire</h1>
+              <p class="hero-lead">
+                A modular Python team-formation engine for hackathons. Evaluates technical skillsets,
+                a 10-question psychometric quiz, set-theoretic role gaps, and organizer lock rules
+                using zero external dependencies.
+              </p>
+              <div class="hero-actions">
+                <a class="btn btn-primary" href="#quickstart">Quick Start</a>
+                <a class="btn btn-secondary" href="#playground">Score Playground</a>
+                <a class="btn btn-secondary" href="NorthSpire%20Project%20Report.pdf" target="_blank" rel="noopener">Report PDF</a>
+              </div>
+            </div>
+
+            <div class="hero-spec-card">
+              <div class="hero-spec-head">
+                <span>northspire.py</span>
+                <span>Python 3.15</span>
+              </div>
+              <div class="spec-rows">
+                <div class="spec-row"><span>Modules</span><strong>11 files</strong></div>
+                <div class="spec-row"><span>Scoring Blend</span><strong>60% trait / 40% skill</strong></div>
+                <div class="spec-row"><span>Verification</span><strong>5 / 5 passing</strong></div>
+                <div class="spec-row"><span>Storage Format</span><strong>UTF-8 JSON</strong></div>
+                <div class="spec-row"><span>Third-Party Deps</span><strong>0 packages</strong></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="callout">
+          <strong>Zero External Dependencies:</strong> Runs purely on the Python standard library
+          (<code>json</code>, <code>itertools</code>, <code>random</code>, <code>os</code>, <code>sys</code>)
+          with fault-tolerant JSON persistence and interactive CLI validation loops.
+        </div>
+      </section>
+
+      <!-- Section 2: Quick Start -->
+      <section id="quickstart" class="doc-section" data-sec>
+        <h2 class="sec-h">Quick Start &amp; Installation</h2>
+        <p class="lead-p">
+          Run the automated verification suite, populate the 10-participant sample pool, or start the interactive CLI directly from the repository root.
+        </p>
+
+        <div class="tabs">
+          <div class="tab-bar" role="tablist">
+            <button class="tab-btn active" type="button" data-tab="qs-test">1. Verify Suite</button>
+            <button class="tab-btn" type="button" data-tab="qs-seed">2. Seed Demo Pool</button>
+            <button class="tab-btn" type="button" data-tab="qs-run">3. Launch CLI</button>
+          </div>
+          <div class="tab-panel active" data-panel="qs-test">
+            <div class="code-wrap">
+              <div class="code-head">
+                <span>pwsh / bash</span>
+                <button class="copy-btn" type="button">Copy</button>
+              </div>
+              <pre>python test_northspire.py</pre>
+            </div>
+          </div>
+          <div class="tab-panel" data-panel="qs-seed">
+            <div class="code-wrap">
+              <div class="code-head">
+                <span>pwsh / bash</span>
+                <button class="copy-btn" type="button">Copy</button>
+              </div>
+              <pre>python seed_data.py</pre>
+            </div>
+          </div>
+          <div class="tab-panel" data-panel="qs-run">
+            <div class="code-wrap">
+              <div class="code-head">
+                <span>pwsh / bash</span>
+                <button class="copy-btn" type="button">Copy</button>
+              </div>
+              <pre>python main.py</pre>
+            </div>
+          </div>
+        </div>
+
+        <div class="card-grid">
+          <div class="card">
+            <div class="card-kicker">Role 01</div>
+            <h4>Participant Onboarding</h4>
+            <p>6-step registration captures skills, interests, experience, preferred roles, work style, and runs the 10-question compatibility quiz before appending to <code>participants_data.json</code>.</p>
+          </div>
+          <div class="card">
+            <div class="card-kicker">Role 02</div>
+            <h4>Organizer Control Panel</h4>
+            <p>Inspects the roster, removes registrants, runs set-based skill gap analytics, sets team sizes (<code>2..6</code>) and immutable lock rules, ranks top 3 partitions, and exports <code>generated_teams.json</code>.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 3: File Structure -->
+      <section id="structure" class="doc-section" data-sec>
+        <h2 class="sec-h">Project File Structure</h2>
+        <p class="lead-p">
+          Each module isolates a single concern so schemas, analytics, matching, and storage remain independently testable.
+        </p>
+        <div class="code-wrap">
+          <div class="code-head">
+            <span>North-Spire/</span>
+            <button class="copy-btn" type="button">Copy</button>
+          </div>
+          <pre>North-Spire/
+├── main.py                              # CLI entry point, ASCII banner &amp; safe role dispatcher
+├── models.py                            # Domain constants, profile schema &amp; validate_participant_data()
+├── profiles.py                          # 6-step registration &amp; sanitized input loops
+├── quiz.py                              # 10-question psychometric quiz &amp; trait visualization
+├── analysis.py                          # Set-based coverage, gap &amp; overlap analytics
+├── matching.py                          # Lock-rule checks, 250-iter partitioning &amp; composite scoring
+├── storage.py                           # JSON persistence (participants_data.json / generated_teams.json)
+├── organizer.py                         # Organizer dashboard, lock-rule wizard &amp; regeneration loop
+├── ui_utils.py                          # Screen clearing, pauses &amp; boxed terminal headers
+├── seed_data.py                         # Demo seeder populating 10 diverse participant profiles
+├── test_northspire.py                   # Automated 5-case verification suite
+├── participants_data.json               # Persistent participant database
+├── generated_teams.json                 # Exported final hackathon teams
+├── .gitignore                           # Python, venv, OS, editor &amp; temporary directory exclusions
+├── README.md                            # Repository overview &amp; visual showcase
+├── contributor.md                       # Team role division &amp; module ownership matrix
+├── media/                               # Brand logo, CLI captures &amp; rendered diagrams
+└── doc/
+    ├── index.html                       # Documentation website (HTML5)
+    ├── styles.css                       # Monochrome Geist-style CSS &amp; custom controls
+    ├── app.js                           # Search modal, custom selects/sliders &amp; score playground
+    └── NorthSpire Project Report.pdf    # Completed 11-page Bennett University report</pre>
+        </div>
+      </section>
+
+      <!-- Section 4: Four-Layer Architecture -->
+      <section id="architecture" class="doc-section" data-sec>
+        <h2 class="sec-h">Four-Layer Architecture</h2>
+        <p class="lead-p">
+          Data flows cleanly from validated CLI input layers into UTF-8 JSON storage, through the set-based analytics and combinatorial scoring engine, and out to ranked team recommendations.
+        </p>
+        <div class="diagram-frame">
+          <svg viewBox="0 0 860 560" style="max-width:740px;width:100%;height:auto;" xmlns="http://www.w3.org/2000/svg" font-family="'Segoe UI', Calibri, Arial, sans-serif">
+            <defs>
+              <marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#334155"/>
+              </marker>
+              <filter id="sh2" x="-3%" y="-3%" width="106%" height="108%">
+                <feDropShadow dx="0" dy="2" stdDeviation="2" flood-color="#0f172a" flood-opacity="0.06"/>
+              </filter>
+            </defs>
+            <rect width="860" height="560" fill="#ffffff"/>
+            <rect x="20" y="16" width="820" height="114" rx="10" fill="#fffbeb" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="6,4"/>
+            <text x="38" y="38" font-size="12.5" font-weight="800" fill="#475569" letter-spacing="0.8">1. INPUT MODULES</text>
+            <rect x="46" y="50" width="225" height="62" rx="8" fill="#ffffff" stroke="#d97706" stroke-width="1.6" filter="url(#sh2)"/>
+            <text x="158" y="77" text-anchor="middle" font-size="14.5" font-weight="700" fill="#1e293b">Participant Profile</text>
+            <text x="158" y="97" text-anchor="middle" font-size="12" fill="#64748b">profiles.py &bull; models.py</text>
+            <line x1="271" y1="81" x2="314" y2="81" stroke="#334155" stroke-width="1.6" marker-end="url(#arr2)"/>
+            <rect x="316" y="50" width="225" height="62" rx="8" fill="#ffffff" stroke="#d97706" stroke-width="1.6" filter="url(#sh2)"/>
+            <text x="428" y="77" text-anchor="middle" font-size="14.5" font-weight="700" fill="#1e293b">Compatibility Quiz</text>
+            <text x="428" y="97" text-anchor="middle" font-size="12" fill="#64748b">quiz.py (10-question scoring)</text>
+            <rect x="590" y="50" width="225" height="62" rx="8" fill="#fdf2f8" stroke="#db2777" stroke-width="1.6" filter="url(#sh2)"/>
+            <text x="702" y="77" text-anchor="middle" font-size="14.5" font-weight="700" fill="#1e293b">Organizer Controls</text>
+            <text x="702" y="97" text-anchor="middle" font-size="12" fill="#64748b">organizer.py &bull; main.py</text>
+            <rect x="20" y="148" width="820" height="106" rx="10" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="6,4"/>
+            <text x="38" y="170" font-size="12.5" font-weight="800" fill="#475569" letter-spacing="0.8">2. DATA STORAGE</text>
+            <rect x="180" y="182" width="380" height="56" rx="8" fill="#ffffff" stroke="#64748b" stroke-width="1.6" filter="url(#sh2)"/>
+            <text x="370" y="206" text-anchor="middle" font-size="14.5" font-weight="700" fill="#1e293b">Participant Data File (save / load)</text>
+            <text x="370" y="225" text-anchor="middle" font-size="12" fill="#64748b">storage.py &bull; participants_data.json</text>
+            <line x1="428" y1="112" x2="428" y2="180" stroke="#334155" stroke-width="1.6" marker-end="url(#arr2)"/>
+            <polyline points="635,112 635,210 562,210" fill="none" stroke="#334155" stroke-width="1.5" marker-end="url(#arr2)"/>
+            <polyline points="725,112 725,290 428,290 428,312" fill="none" stroke="#334155" stroke-width="1.6" marker-end="url(#arr2)"/>
+            <text x="646" y="196" font-size="11.5" font-style="italic" font-weight="600" fill="#475569">team size,</text>
+            <text x="646" y="211" font-size="11.5" font-style="italic" font-weight="600" fill="#475569">locks, roster</text>
+            <rect x="20" y="274" width="820" height="120" rx="10" fill="#ecfdf5" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="6,4"/>
+            <text x="38" y="296" font-size="12.5" font-weight="800" fill="#065f46" letter-spacing="0.8">3. PROCESSING ENGINE</text>
+            <rect x="46" y="314" width="225" height="64" rx="8" fill="#ffffff" stroke="#059669" stroke-width="1.6" filter="url(#sh2)"/>
+            <text x="158" y="341" text-anchor="middle" font-size="14.5" font-weight="700" fill="#1e293b">Skill Analysis</text>
+            <text x="158" y="361" text-anchor="middle" font-size="12" fill="#64748b">analysis.py (overlaps &amp; gaps)</text>
+            <line x1="271" y1="346" x2="314" y2="346" stroke="#334155" stroke-width="1.6" marker-end="url(#arr2)"/>
+            <rect x="316" y="314" width="225" height="64" rx="8" fill="#ffffff" stroke="#059669" stroke-width="1.6" filter="url(#sh2)"/>
+            <text x="428" y="341" text-anchor="middle" font-size="14.5" font-weight="700" fill="#1e293b">Team Matching Algorithm</text>
+            <text x="428" y="361" text-anchor="middle" font-size="12" fill="#64748b">matching.py (lock-rule partitioning)</text>
+            <line x1="541" y1="346" x2="588" y2="346" stroke="#334155" stroke-width="1.6" marker-end="url(#arr2)"/>
+            <rect x="590" y="314" width="225" height="64" rx="8" fill="#ffffff" stroke="#059669" stroke-width="1.6" filter="url(#sh2)"/>
+            <text x="702" y="341" text-anchor="middle" font-size="14.5" font-weight="700" fill="#1e293b">Compatibility Score</text>
+            <text x="702" y="361" text-anchor="middle" font-size="12" fill="#64748b">matching.py (60% trait / 40% skill)</text>
+            <polyline points="255,238 255,264 158,264 158,312" fill="none" stroke="#334155" stroke-width="1.6" marker-end="url(#arr2)"/>
+            <rect x="20" y="414" width="820" height="124" rx="10" fill="#eff6ff" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="6,4"/>
+            <text x="38" y="436" font-size="12.5" font-weight="800" fill="#1e40af" letter-spacing="0.8">4. OUTPUT &amp; EXPORT</text>
+            <rect x="85" y="454" width="280" height="64" rx="8" fill="#ffffff" stroke="#2563eb" stroke-width="1.6" filter="url(#sh2)"/>
+            <text x="225" y="481" text-anchor="middle" font-size="14.5" font-weight="700" fill="#1e293b">Final Teams (JSON Export)</text>
+            <text x="225" y="501" text-anchor="middle" font-size="12" fill="#64748b">storage.py &bull; generated_teams.json</text>
+            <rect x="465" y="454" width="315" height="64" rx="8" fill="#ffffff" stroke="#2563eb" stroke-width="1.6" filter="url(#sh2)"/>
+            <text x="622" y="481" text-anchor="middle" font-size="14.5" font-weight="700" fill="#1e293b">Multiple Team Suggestions</text>
+            <text x="622" y="501" text-anchor="middle" font-size="12" fill="#64748b">Top 3 ranked arrangements + gap alerts</text>
+            <polyline points="702,378 702,452" fill="none" stroke="#334155" stroke-width="1.6" marker-end="url(#arr2)"/>
+            <polyline points="428,378 428,432 540,432 540,452" fill="none" stroke="#334155" stroke-width="1.6" marker-end="url(#arr2)"/>
+            <line x1="465" y1="486" x2="367" y2="486" stroke="#334155" stroke-width="1.6" marker-end="url(#arr2)"/>
+          </svg>
+          <div class="diagram-cap">Figure 1: Four-Layer Module Architecture across Input, Storage, Processing, and Export layers.</div>
+        </div>
+      </section>
+
+      <!-- Section 5: Flowchart -->
+      <section id="flowchart" class="doc-section" data-sec>
+        <h2 class="sec-h">End-to-End Control Flowchart</h2>
+        <p class="lead-p">
+          Dual-role execution flow covering participant input validation, quiz quantification, organizer constraint configuration, and iterative team regeneration.
+        </p>
+        <div class="diagram-frame">
+          <svg viewBox="0 0 820 960" style="max-width:650px;width:100%;height:auto;" xmlns="http://www.w3.org/2000/svg" font-family="'Segoe UI', Calibri, Arial, sans-serif">
+            <defs>
+              <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#334155"/>
+              </marker>
+              <filter id="sh" x="-4%" y="-4%" width="108%" height="110%">
+                <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#0f172a" flood-opacity="0.08"/>
+              </filter>
+            </defs>
+            <rect width="820" height="960" fill="#ffffff"/>
+            <rect x="345" y="20" width="130" height="42" rx="21" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.8" filter="url(#sh)"/>
+            <text x="410" y="46" text-anchor="middle" font-size="15" font-weight="700" fill="#1e1b4b">Start</text>
+            <line x1="410" y1="62" x2="410" y2="88" stroke="#334155" stroke-width="1.6" marker-end="url(#arr)"/>
+            <polygon points="275,90 565,90 545,146 255,146" fill="#fef3c7" stroke="#d97706" stroke-width="1.6" filter="url(#sh)"/>
+            <text x="410" y="114" text-anchor="middle" font-size="14" font-weight="600" fill="#451a03">Load saved participant</text>
+            <text x="410" y="133" text-anchor="middle" font-size="14" font-weight="600" fill="#451a03">data from file (JSON)</text>
+            <line x1="410" y1="146" x2="410" y2="174" stroke="#334155" stroke-width="1.6" marker-end="url(#arr)"/>
+            <polygon points="410,176 495,228 410,280 325,228" fill="#f3e8ff" stroke="#7c3aed" stroke-width="1.7" filter="url(#sh)"/>
+            <text x="410" y="224" text-anchor="middle" font-size="14" font-weight="700" fill="#2e1065">Select</text>
+            <text x="410" y="242" text-anchor="middle" font-size="14" font-weight="700" fill="#2e1065">role?</text>
+            <polyline points="325,228 190,228 190,308" fill="none" stroke="#334155" stroke-width="1.6" marker-end="url(#arr)"/>
+            <text x="255" y="218" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e40af">Participant</text>
+            <rect x="65" y="310" width="250" height="72" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.6" filter="url(#sh)"/>
+            <text x="190" y="333" text-anchor="middle" font-size="13.2" font-weight="600" fill="#451a03">Enter profile: skills, interests,</text>
+            <text x="190" y="351" text-anchor="middle" font-size="13.2" font-weight="600" fill="#451a03">experience, preferred roles,</text>
+            <text x="190" y="369" text-anchor="middle" font-size="13.2" font-weight="600" fill="#451a03">work style preferences</text>
+            <line x1="190" y1="382" x2="190" y2="418" stroke="#334155" stroke-width="1.6" marker-end="url(#arr)"/>
+            <rect x="75" y="420" width="230" height="54" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.6" filter="url(#sh)"/>
+            <text x="190" y="444" text-anchor="middle" font-size="13.5" font-weight="600" fill="#451a03">Take 10-question</text>
+            <text x="190" y="462" text-anchor="middle" font-size="13.5" font-weight="600" fill="#451a03">compatibility quiz</text>
+            <line x1="190" y1="474" x2="190" y2="510" stroke="#334155" stroke-width="1.6" marker-end="url(#arr)"/>
+            <polygon points="190,512 260,554 190,596 120,554" fill="#f3e8ff" stroke="#7c3aed" stroke-width="1.7" filter="url(#sh)"/>
+            <text x="190" y="550" text-anchor="middle" font-size="13.5" font-weight="700" fill="#2e1065">Inputs</text>
+            <text x="190" y="567" text-anchor="middle" font-size="13.5" font-weight="700" fill="#2e1065">valid?</text>
+            <polyline points="120,554 36,554 36,346 63,346" fill="none" stroke="#b91c1c" stroke-width="1.5" marker-end="url(#arr)"/>
+            <text x="78" y="544" text-anchor="middle" font-size="12" font-weight="700" fill="#b91c1c">No</text>
+            <line x1="190" y1="596" x2="190" y2="634" stroke="#334155" stroke-width="1.6" marker-end="url(#arr)"/>
+            <text x="206" y="619" font-size="12" font-weight="700" fill="#047857">Yes</text>
+            <rect x="65" y="636" width="250" height="58" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.6" filter="url(#sh)"/>
+            <text x="190" y="661" text-anchor="middle" font-size="13.2" font-weight="600" fill="#064e3b">Calculate trait scores &amp;</text>
+            <text x="190" y="679" text-anchor="middle" font-size="13.2" font-weight="600" fill="#064e3b">save participant to JSON</text>
+            <polyline points="315,665 360,665 360,305 410,305 410,282" fill="none" stroke="#2563eb" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#arr)"/>
+            <text x="373" y="490" text-anchor="middle" font-size="12" font-weight="700" fill="#1d4ed8" transform="rotate(-90 373 490)">Back to menu</text>
+            <polyline points="495,228 605,228 605,308" fill="none" stroke="#334155" stroke-width="1.6" marker-end="url(#arr)"/>
+            <text x="552" y="218" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e40af">Organizer</text>
+            <rect x="468" y="310" width="274" height="66" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.6" filter="url(#sh)"/>
+            <text x="605" y="332" text-anchor="middle" font-size="13.2" font-weight="600" fill="#451a03">Set team size, lock rules</text>
+            <text x="605" y="350" text-anchor="middle" font-size="13.2" font-weight="600" fill="#451a03">(together / apart), or manage</text>
+            <text x="605" y="367" text-anchor="middle" font-size="13.2" font-weight="600" fill="#451a03">participant roster</text>
+            <line x1="605" y1="376" x2="605" y2="404" stroke="#334155" stroke-width="1.6" marker-end="url(#arr)"/>
+            <rect x="468" y="406" width="274" height="52" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.6" filter="url(#sh)"/>
+            <text x="605" y="429" text-anchor="middle" font-size="13.2" font-weight="600" fill="#064e3b">Skill Analysis: find strengths,</text>
+            <text x="605" y="447" text-anchor="middle" font-size="13.2" font-weight="600" fill="#064e3b">skill overlaps and competency gaps</text>
+            <line x1="605" y1="458" x2="605" y2="484" stroke="#334155" stroke-width="1.6" marker-end="url(#arr)"/>
+            <rect x="468" y="486" width="274" height="52" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.6" filter="url(#sh)"/>
+            <text x="605" y="509" text-anchor="middle" font-size="13.2" font-weight="600" fill="#064e3b">Team Matching Algorithm:</text>
+            <text x="605" y="527" text-anchor="middle" font-size="13.2" font-weight="600" fill="#064e3b">generate valid candidate teams</text>
+            <line x1="605" y1="538" x2="605" y2="564" stroke="#334155" stroke-width="1.6" marker-end="url(#arr)"/>
+            <rect x="468" y="566" width="274" height="52" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.6" filter="url(#sh)"/>
+            <text x="605" y="589" text-anchor="middle" font-size="13.2" font-weight="600" fill="#064e3b">Calculate composite compatibility</text>
+            <text x="605" y="607" text-anchor="middle" font-size="13.2" font-weight="600" fill="#064e3b">score for each team arrangement</text>
+            <line x1="605" y1="618" x2="605" y2="644" stroke="#334155" stroke-width="1.6" marker-end="url(#arr)"/>
+            <rect x="468" y="646" width="274" height="54" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.6" filter="url(#sh)"/>
+            <text x="605" y="670" text-anchor="middle" font-size="13.2" font-weight="600" fill="#451a03">Rank and display top 3 team</text>
+            <text x="605" y="688" text-anchor="middle" font-size="13.2" font-weight="600" fill="#451a03">suggestions with scores</text>
+            <line x1="605" y1="700" x2="605" y2="726" stroke="#334155" stroke-width="1.6" marker-end="url(#arr)"/>
+            <polygon points="605,728 682,772 605,816 528,772" fill="#f3e8ff" stroke="#7c3aed" stroke-width="1.7" filter="url(#sh)"/>
+            <text x="605" y="768" text-anchor="middle" font-size="13.2" font-weight="700" fill="#2e1065">Organizer</text>
+            <text x="605" y="785" text-anchor="middle" font-size="13.2" font-weight="700" fill="#2e1065">satisfied?</text>
+            <polyline points="682,772 780,772 780,343 744,343" fill="none" stroke="#b91c1c" stroke-width="1.5" marker-end="url(#arr)"/>
+            <text x="720" y="762" text-anchor="middle" font-size="12" font-weight="700" fill="#b91c1c">No</text>
+            <text x="795" y="560" text-anchor="middle" font-size="12" font-weight="600" fill="#991b1b" transform="rotate(-90 795 560)">Adjust settings &amp; regenerate</text>
+            <line x1="605" y1="816" x2="605" y2="846" stroke="#334155" stroke-width="1.6" marker-end="url(#arr)"/>
+            <text x="622" y="836" font-size="12" font-weight="700" fill="#047857">Yes</text>
+            <rect x="480" y="848" width="250" height="44" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.6" filter="url(#sh)"/>
+            <text x="605" y="875" text-anchor="middle" font-size="13.5" font-weight="600" fill="#064e3b">Save / export final teams (JSON)</text>
+            <line x1="605" y1="892" x2="605" y2="914" stroke="#334155" stroke-width="1.6" marker-end="url(#arr)"/>
+            <rect x="545" y="916" width="120" height="36" rx="18" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.8" filter="url(#sh)"/>
+            <text x="605" y="939" text-anchor="middle" font-size="14.5" font-weight="700" fill="#1e1b4b">Stop</text>
+          </svg>
+          <div class="diagram-cap">Figure 2: End-to-End Program Control Flowchart of NorthSpire.</div>
+        </div>
+      </section>
+
+      <!-- Section 6: Data Schemas -->
+      <section id="schemas" class="doc-section" data-sec>
+        <h2 class="sec-h">Data Schema &amp; JSON Contracts</h2>
+        <p class="lead-p">
+          <code>models.py</code> enforces strict dictionary shapes across all participant entries, while <code>storage.py</code> handles UTF-8 persistence and final team exports.
+        </p>
+
+        <div class="tabs">
+          <div class="tab-bar" role="tablist">
+            <button class="tab-btn active" type="button" data-tab="schema-p">participants_data.json</button>
+            <button class="tab-btn" type="button" data-tab="schema-t">generated_teams.json</button>
+            <button class="tab-btn" type="button" data-tab="schema-c">models.py Constants</button>
+          </div>
+          <div class="tab-panel active" data-panel="schema-p">
+            <div class="code-wrap">
+              <div class="code-head"><span>participants_data.json (sample record)</span><button class="copy-btn" type="button">Copy</button></div>
+              <pre>{
+    "name": "Aditi Sharma",
+    "skills": ["Python", "SQL", "Machine Learning", "Git/GitHub"],
+    "interests": ["AI/ML", "Data Analytics"],
+    "experience_level": 3,
+    "preferred_roles": ["ML Engineer", "Data Analyst"],
+    "work_preference": "Hybrid",
+    "quiz_scores": {
+        "communication": 0.85,
+        "problem_solving": 0.9,
+        "leadership": 0.8,
+        "work_habits": 0.85,
+        "collaboration": 0.9
+    }
+}</pre>
+            </div>
+          </div>
+          <div class="tab-panel" data-panel="schema-t">
+            <div class="code-wrap">
+              <div class="code-head"><span>generated_teams.json (exported structure)</span><button class="copy-btn" type="button">Copy</button></div>
+              <pre>[
+    {
+        "team_number": 1,
+        "team_size": 5,
+        "members": [
+            {
+                "name": "Vikram Malhotra",
+                "skills": ["Python", "C++", "Cybersecurity", "Cloud Computing"],
+                "preferred_roles": ["Project Manager", "Backend Developer"],
+                "experience_level": 4,
+                "work_preference": "Hybrid"
+            }
+        ]
+    }
+]</pre>
+            </div>
+          </div>
+          <div class="tab-panel" data-panel="schema-c">
+            <div class="code-wrap">
+              <div class="code-head"><span>models.py domain constants</span><button class="copy-btn" type="button">Copy</button></div>
+              <pre>ESSENTIAL_ROLES = {"Frontend Developer", "Backend Developer", "UI/UX Designer", "Presenter"}
+WORK_PREFERENCES = ["Remote", "In-Person", "Hybrid"]
+EXPERIENCE_LEVELS = {1: "Beginner", 2: "Intermediate", 3: "Advanced", 4: "Expert"}
+# Plus 15 VALID_SKILLS, 10 VALID_INTERESTS, and 10 VALID_ROLES</pre>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 7: Module Reference -->
+      <section id="modules" class="doc-section" data-sec>
+        <h2 class="sec-h">Python Module Reference</h2>
+        <p class="lead-p">
+          Inspect each module&rsquo;s public API, error handling guarantees, and team ownership. Click any module below to expand its function reference.
+        </p>
+
+        <div class="module-list">
+          <div class="mod-item open">
+            <button class="mod-head" type="button">
+              <span class="mod-left"><code>models.py</code> <strong>Schemas &amp; Validation</strong> <span class="mod-owner">Owner: Aditi (S26CSEU2297)</span></span>
+              <span class="mod-chev">&#9662;</span>
+            </button>
+            <div class="mod-body">
+              <p>Defines domain constants (<code>VALID_SKILLS</code>, <code>VALID_INTERESTS</code>, <code>VALID_ROLES</code>, <code>EXPERIENCE_LEVELS</code>, <code>WORK_PREFERENCES</code>, <code>ESSENTIAL_ROLES</code>) and provides <code>create_participant_profile(...)</code> and <code>validate_participant_data(participant)</code> returning <code>(bool, error_message)</code>.</p>
+            </div>
+          </div>
+
+          <div class="mod-item">
+            <button class="mod-head" type="button">
+              <span class="mod-left"><code>organizer.py</code> <strong>Organizer Dashboard &amp; Lock Rules</strong> <span class="mod-owner">Owner: Aditi (S26CSEU2297)</span></span>
+              <span class="mod-chev">&#9662;</span>
+            </button>
+            <div class="mod-body">
+              <p>Provides <code>get_team_size(num_participants)</code>, <code>get_lock_rules(participants)</code> creating immutable <code>(name1, name2)</code> constraint tuples, <code>manage_participants_menu()</code>, <code>_run_team_generation(participants)</code>, and <code>organizer_menu()</code>.</p>
+            </div>
+          </div>
+
+          <div class="mod-item">
+            <button class="mod-head" type="button">
+              <span class="mod-left"><code>quiz.py</code> <strong>10-Question Compatibility Quiz</strong> <span class="mod-owner">Owner: Shubham Choudhary (S26CSEU2333)</span></span>
+              <span class="mod-chev">&#9662;</span>
+            </button>
+            <div class="mod-body">
+              <p>Defines <code>QUIZ_QUESTIONS</code> (2 weighted questions per dimension across <code>communication</code>, <code>problem_solving</code>, <code>leadership</code>, <code>work_habits</code>, <code>collaboration</code>), <code>run_quiz()</code> returning averaged floats rounded to 2 decimals, and <code>display_quiz_results(scores)</code>.</p>
+            </div>
+          </div>
+
+          <div class="mod-item">
+            <button class="mod-head" type="button">
+              <span class="mod-left"><code>storage.py</code> <strong>JSON Persistence &amp; Team Export</strong> <span class="mod-owner">Owner: Shubham Choudhary (S26CSEU2333)</span></span>
+              <span class="mod-chev">&#9662;</span>
+            </button>
+            <div class="mod-body">
+              <p>Handles <code>load_participants()</code>, <code>save_participants()</code>, duplicate-safe <code>add_participant()</code>, <code>remove_participant()</code>, <code>list_all_participants()</code>, and <code>export_teams()</code> with <code>FileNotFoundError</code>, <code>json.JSONDecodeError</code>, <code>IOError</code>, and <code>PermissionError</code> guards.</p>
+            </div>
+          </div>
+
+          <div class="mod-item">
+            <button class="mod-head" type="button">
+              <span class="mod-left"><code>profiles.py</code> &amp; <code>main.py</code> <strong>Onboarding &amp; CLI Entry</strong> <span class="mod-owner">Owner: Ayman Khan (S26CSEU2348)</span></span>
+              <span class="mod-chev">&#9662;</span>
+            </button>
+            <div class="mod-body">
+              <p><code>profiles.py</code> implements <code>get_valid_name()</code>, <code>select_multiple()</code>, <code>select_single()</code>, and <code>create_full_profile()</code>. <code>main.py</code> provides <code>display_banner()</code>, <code>_run_safe()</code>, and <code>main()</code> alongside cross-platform console helpers in <code>ui_utils.py</code>.</p>
+            </div>
+          </div>
+
+          <div class="mod-item">
+            <button class="mod-head" type="button">
+              <span class="mod-left"><code>analysis.py</code> <strong>Set-Based Skill Analytics</strong> <span class="mod-owner">Owner: Sargam Singh (S26CSEU2289)</span></span>
+              <span class="mod-chev">&#9662;</span>
+            </button>
+            <div class="mod-body">
+              <p>Implements <code>analyse_individual(participant)</code>, <code>analyse_skill_coverage(team_members)</code> using set union/intersection/difference, <code>detect_overlaps(team_members)</code>, and <code>print_analysis_report(team_members)</code>.</p>
+            </div>
+          </div>
+
+          <div class="mod-item">
+            <button class="mod-head" type="button">
+              <span class="mod-left"><code>matching.py</code> &amp; <code>test_northspire.py</code> <strong>Matching &amp; Tests</strong> <span class="mod-owner">Owner: Janya Suri (S26CSEU2290)</span></span>
+              <span class="mod-chev">&#9662;</span>
+            </button>
+            <div class="mod-body">
+              <p>Implements <code>check_lock_rules()</code>, <code>calculate_pairwise_compatibility()</code>, <code>calculate_skill_balance_score()</code>, <code>calculate_team_compatibility()</code>, <code>partition_into_teams()</code>, <code>generate_teams()</code> (250 iterations, top 3 ranked), <code>display_team_suggestions()</code>, and <code>run_tests()</code>.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 8: Matching & Set Math -->
+      <section id="scoring" class="doc-section" data-sec>
+        <h2 class="sec-h">Matching Algorithm &amp; Set Mathematics</h2>
+        <p class="lead-p">
+          NorthSpire combines Python set algebra for role/skill balance with psychometric distance scoring and hard constraint filtering.
+        </p>
+
+        <div class="code-wrap">
+          <div class="code-head"><span>Core Equations (matching.py &amp; analysis.py)</span><button class="copy-btn" type="button">Copy</button></div>
+          <pre># 1. Composite Team Compatibility (matching.py)
+team_score = round((0.60 * avg_pairwise) + (0.40 * skill_balance), 3)
+
+# 2. Pairwise Member Compatibility
+avg_diff = sum(abs(s1[t] - s2[t]) for t in 5_traits) / 5
+pairwise = 1.0 - avg_diff
+if s1["leadership"] &gt;= 0.8 and s2["leadership"] &gt;= 0.8:
+    pairwise -= 0.15   # Avoid competing dominant leaders
+if m1["work_preference"] == m2["work_preference"]:
+    pairwise += 0.10   # Reward matching collaboration style
+
+# 3. Set-Based Skill Coverage &amp; Gaps (analysis.py)
+covered = total_roles &amp; ESSENTIAL_ROLES
+gaps = ESSENTIAL_ROLES - total_roles
+coverage_score = len(covered) / len(ESSENTIAL_ROLES)</pre>
+        </div>
+      </section>
+
+      <!-- Section 9: Interactive Score Playground -->
+      <section id="playground" class="doc-section" data-sec>
+        <h2 class="sec-h">Interactive Compatibility Score Playground</h2>
+        <p class="lead-p">
+          Tune psychometric sliders, work preferences, experience tiers, and essential roles to inspect the exact calculations from <code>matching.py</code> and <code>analysis.py</code>.
+        </p>
+
+        <div id="compat-playground" class="playground">
+          <div class="pg-grid">
+            <div class="pg-col">
+              <h4>Member 1 Profile</h4>
+              <div class="pg-row"><label><span>Communication</span><span id="m1-comm-v" class="pg-val-tag">0.85</span></label><input id="m1-comm" class="geist-slider" type="range" min="0.2" max="1.0" step="0.05" value="0.85"></div>
+              <div class="pg-row"><label><span>Problem Solving</span><span id="m1-prob-v" class="pg-val-tag">0.90</span></label><input id="m1-prob" class="geist-slider" type="range" min="0.2" max="1.0" step="0.05" value="0.90"></div>
+              <div class="pg-row"><label><span>Leadership</span><span id="m1-lead-v" class="pg-val-tag">0.80</span></label><input id="m1-lead" class="geist-slider" type="range" min="0.2" max="1.0" step="0.05" value="0.80"></div>
+              <div class="pg-row"><label><span>Work Habits</span><span id="m1-work-v" class="pg-val-tag">0.85</span></label><input id="m1-work" class="geist-slider" type="range" min="0.2" max="1.0" step="0.05" value="0.85"></div>
+              <div class="pg-row"><label><span>Collaboration</span><span id="m1-coll-v" class="pg-val-tag">0.90</span></label><input id="m1-coll" class="geist-slider" type="range" min="0.2" max="1.0" step="0.05" value="0.90"></div>
+
+              <div class="pg-row">
+                <label><span>Work Preference</span></label>
+                <div id="m1-pref" class="cselect" data-value="Hybrid">
+                  <button class="cselect-btn" type="button" aria-haspopup="listbox" aria-expanded="false">
+                    <span class="cselect-label">Hybrid</span>
+                    <svg class="cselect-chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg>
+                  </button>
+                  <div class="cselect-menu" role="listbox">
+                    <button class="cselect-opt selected" type="button" data-value="Hybrid"><span>Hybrid</span><svg class="cselect-check" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg></button>
+                    <button class="cselect-opt" type="button" data-value="Remote"><span>Remote</span><svg class="cselect-check" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg></button>
+                    <button class="cselect-opt" type="button" data-value="In-Person"><span>In-Person</span><svg class="cselect-check" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg></button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="pg-row" style="margin-bottom:0;">
+                <label><span>Experience Level</span></label>
+                <div id="m1-exp" class="cselect" data-value="3">
+                  <button class="cselect-btn" type="button" aria-haspopup="listbox" aria-expanded="false">
+                    <span class="cselect-label">3 &mdash; Advanced</span>
+                    <svg class="cselect-chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg>
+                  </button>
+                  <div class="cselect-menu" role="listbox">
+                    <button class="cselect-opt" type="button" data-value="1"><span>1 &mdash; Beginner</span><svg class="cselect-check" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg></button>
+                    <button class="cselect-opt" type="button" data-value="2"><span>2 &mdash; Intermediate</span><svg class="cselect-check" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg></button>
+                    <button class="cselect-opt selected" type="button" data-value="3"><span>3 &mdash; Advanced</span><svg class="cselect-check" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg></button>
+                    <button class="cselect-opt" type="button" data-value="4"><span>4 &mdash; Expert</span><svg class="cselect-check" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg></button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="pg-col">
+              <h4>Member 2 Profile</h4>
+              <div class="pg-row"><label><span>Communication</span><span id="m2-comm-v" class="pg-val-tag">0.80</span></label><input id="m2-comm" class="geist-slider" type="range" min="0.2" max="1.0" step="0.05" value="0.80"></div>
+              <div class="pg-row"><label><span>Problem Solving</span><span id="m2-prob-v" class="pg-val-tag">0.85</span></label><input id="m2-prob" class="geist-slider" type="range" min="0.2" max="1.0" step="0.05" value="0.85"></div>
+              <div class="pg-row"><label><span>Leadership</span><span id="m2-lead-v" class="pg-val-tag">0.65</span></label><input id="m2-lead" class="geist-slider" type="range" min="0.2" max="1.0" step="0.05" value="0.65"></div>
+              <div class="pg-row"><label><span>Work Habits</span><span id="m2-work-v" class="pg-val-tag">0.80</span></label><input id="m2-work" class="geist-slider" type="range" min="0.2" max="1.0" step="0.05" value="0.80"></div>
+              <div class="pg-row"><label><span>Collaboration</span><span id="m2-coll-v" class="pg-val-tag">0.85</span></label><input id="m2-coll" class="geist-slider" type="range" min="0.2" max="1.0" step="0.05" value="0.85"></div>
+
+              <div class="pg-row">
+                <label><span>Work Preference</span></label>
+                <div id="m2-pref" class="cselect" data-value="Hybrid">
+                  <button class="cselect-btn" type="button" aria-haspopup="listbox" aria-expanded="false">
+                    <span class="cselect-label">Hybrid</span>
+                    <svg class="cselect-chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg>
+                  </button>
+                  <div class="cselect-menu" role="listbox">
+                    <button class="cselect-opt selected" type="button" data-value="Hybrid"><span>Hybrid</span><svg class="cselect-check" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg></button>
+                    <button class="cselect-opt" type="button" data-value="Remote"><span>Remote</span><svg class="cselect-check" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg></button>
+                    <button class="cselect-opt" type="button" data-value="In-Person"><span>In-Person</span><svg class="cselect-check" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg></button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="pg-row" style="margin-bottom:0;">
+                <label><span>Experience Level</span></label>
+                <div id="m2-exp" class="cselect" data-value="2">
+                  <button class="cselect-btn" type="button" aria-haspopup="listbox" aria-expanded="false">
+                    <span class="cselect-label">2 &mdash; Intermediate</span>
+                    <svg class="cselect-chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg>
+                  </button>
+                  <div class="cselect-menu" role="listbox">
+                    <button class="cselect-opt" type="button" data-value="1"><span>1 &mdash; Beginner</span><svg class="cselect-check" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg></button>
+                    <button class="cselect-opt selected" type="button" data-value="2"><span>2 &mdash; Intermediate</span><svg class="cselect-check" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg></button>
+                    <button class="cselect-opt" type="button" data-value="3"><span>3 &mdash; Advanced</span><svg class="cselect-check" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg></button>
+                    <button class="cselect-opt" type="button" data-value="4"><span>4 &mdash; Expert</span><svg class="cselect-check" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg></button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div style="margin-top:16px;">
+            <span style="font-size:13px;font-weight:600;">Covered Essential Roles (Click to toggle gap detection):</span>
+            <div class="role-pills">
+              <button class="role-pill active" type="button" data-role="Frontend Developer">Frontend Developer</button>
+              <button class="role-pill active" type="button" data-role="Backend Developer">Backend Developer</button>
+              <button class="role-pill active" type="button" data-role="UI/UX Designer">UI/UX Designer</button>
+              <button class="role-pill active" type="button" data-role="Presenter">Presenter</button>
+            </div>
+          </div>
+
+          <div class="pg-result">
+            <div class="pg-metric"><span>Composite Score</span><strong id="pg-composite" style="color:var(--accent);">100.0%</strong></div>
+            <div class="pg-metric"><span>Pairwise Trait Score</span><strong id="pg-pairwise">100.0%</strong></div>
+            <div class="pg-metric"><span>Skill Balance Score</span><strong id="pg-balance">100.0%</strong></div>
+            <div class="pg-metric"><span>Detected Role Gaps</span><strong id="pg-gaps" style="font-size:13.5px;">None (100% Covered)</strong></div>
+          </div>
+          <div id="pg-notes" style="margin-top:9px;font-size:12.5px;color:var(--text-muted);font-family:var(--font-mono);"></div>
+        </div>
+      </section>
+
+      <!-- Section 10: Live CLI Showcase -->
+      <section id="cli-showcase" class="doc-section" data-sec>
+        <h2 class="sec-h">Live CLI Output Showcase</h2>
+        <p class="lead-p">
+          Captured console outputs from running NorthSpire on Python 3.15 against the 10-participant dataset in <code>participants_data.json</code>.
+        </p>
+
+        <div class="tabs">
+          <div class="tab-bar" role="tablist">
+            <button class="tab-btn active" type="button" data-tab="cli-match">Team Suggestions</button>
+            <button class="tab-btn" type="button" data-tab="cli-analysis">Skill Analytics</button>
+            <button class="tab-btn" type="button" data-tab="cli-tests">Verification Suite</button>
+          </div>
+          <div class="tab-panel active" data-panel="cli-match">
+            <div class="term-panel"><div class="term-prompt">PS D:\Project\North-Spire&gt; python main.py  # Organizer -&gt; Generate Teams</div>======================================================================
+        RANKED TEAM ARRANGEMENT RECOMMENDATIONS
+======================================================================
+
+  OPTION #1 — Overall Arrangement Compatibility: 94.7%
+----------------------------------------------------------------------
+
+  [Team 1] (Score: 96.9%) | Size: 5
+    * Vikram Malhotra    | Role: Project Manager, Backend Developer | Skills: Python, C++, Cybersecurity
+    * Aditi Sharma       | Role: ML Engineer, Data Analyst        | Skills: Python, SQL, Machine Learning
+    * Shubham Choudhary  | Role: Backend Developer, DevOps        | Skills: Python, Java, Node.js
+    * Priya Verma        | Role: ML Engineer, Presenter           | Skills: Machine Learning, Python, Data Science
+    * Ananya Desai       | Role: UI/UX Designer, Frontend Dev     | Skills: Flutter, UI/UX Design, HTML/CSS
+    [PASS] Full core role coverage!
+
+  [Team 2] (Score: 92.5%) | Size: 5
+    * Kabir Mehta        | Role: Backend Developer, DevOps        | Skills: Node.js, Cloud Computing, Git/GitHub
+    * Rohan Gupta        | Role: Frontend Developer, UI/UX        | Skills: JavaScript, HTML/CSS, UI/UX Design
+    * Janya Suri         | Role: Backend Developer, Project Mgr   | Skills: C++, Java, Cybersecurity
+    * Sargam Singh       | Role: Full Stack Developer, Presenter  | Skills: Python, Flutter, Git/GitHub
+    * Ayman Khan         | Role: Frontend Developer, UI/UX        | Skills: JavaScript, React, HTML/CSS
+    [PASS] Full core role coverage!</div>
+          </div>
+          <div class="tab-panel" data-panel="cli-analysis">
+            <div class="term-panel"><div class="term-prompt">PS D:\Project\North-Spire&gt; python main.py  # Organizer -&gt; Skill Analytics</div>=================================================================
+         TEAM SKILL &amp; COMPATIBILITY ANALYSIS REPORT
+=================================================================
+
+[1] Individual Participant Breakdown:
+  Name                 | Primary Strength   | Score  | Recommended Role
+  --------------------------------------------------------------
+  Aditi Sharma         | Problem Solving    | 0.90   | Backend Developer
+  Shubham Choudhary    | Problem Solving    | 0.85   | Backend Developer
+  Ayman Khan           | Collaboration      | 0.95   | Frontend Developer
+  Sargam Singh         | Communication      | 0.85   | ML Engineer
+  Janya Suri           | Problem Solving    | 0.95   | Backend Developer
+  Rohan Gupta          | Collaboration      | 0.80   | Frontend Developer
+  Priya Verma          | Communication      | 0.90   | Backend Developer
+  Kabir Mehta          | Work Habits        | 0.90   | Backend Developer
+  Ananya Desai         | Collaboration      | 0.90   | Frontend Developer
+  Vikram Malhotra      | Problem Solving    | 0.90   | Backend Developer
+
+[2] Collective Competencies &amp; Coverage:
+  * Unique Skills Pool (15): C++, Cloud Computing, Cybersecurity, Data Science, Flutter,
+    Git/GitHub, HTML/CSS, Java, JavaScript, Machine Learning, Node.js, Python, React, SQL, UI/UX Design
+  * Covered Essential Roles: Backend Developer, Frontend Developer, Presenter, UI/UX Designer
+  * Skill Coverage Score: 100.0%
+
+[3] Detected Competency Gaps:
+  [OK] Excellent! All core hackathon competencies are represented.</div>
+          </div>
+          <div class="tab-panel" data-panel="cli-tests">
+            <div class="term-panel"><div class="term-prompt">PS D:\Project\North-Spire&gt; python test_northspire.py</div>===========================================================================
+           NORTHSPIRE AUTOMATED SYSTEM VERIFICATION
+===========================================================================
+
+[Test 1] Normal Input Case: Validating complete participant profile
+  Result: PASS - Valid profile correctly recognized.
+
+[Test 2] Normal Case: Skill coverage analysis for a prospective team
+  Result: PASS - Gaps detected accurately: {'UI/UX Designer', 'Presenter'}
+
+[Test 3] Boundary Case: Forming minimum-sized teams (size = 2)
+  Result: PASS - Smallest valid team size partitioned properly.
+
+[Test 4] Boundary / Special Case: Lock rules validation
+  Result: PASS - Constraints successfully enforce rules.
+
+[Test 5] Invalid Input Case: Corrupted profile with out-of-range score
+  Result: PASS - Invalid input properly caught: Quiz score for 'communication' must be between 0.0 and 1.0.</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 11: Automated Verification -->
+      <section id="verification" class="doc-section" data-sec>
+        <h2 class="sec-h">Automated Verification Matrix</h2>
+        <p class="lead-p">
+          Executed via <code>python test_northspire.py</code> verifying normal, boundary, lock-rule, and invalid-input behaviors.
+        </p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Test</th>
+                <th>Category &amp; Input</th>
+                <th>Expected Output</th>
+                <th>Actual Observed Output</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>1</td>
+                <td><strong>Normal:</strong> Valid complete participant profile</td>
+                <td><code>validate_participant_data()</code> returns <code>(True, "")</code></td>
+                <td>Returned <code>(True, "")</code></td>
+                <td><span class="pill-pass">PASS</span></td>
+              </tr>
+              <tr>
+                <td>2</td>
+                <td><strong>Normal:</strong> 2-member team (Frontend + Backend)</td>
+                <td>Gaps: <code>{'Presenter', 'UI/UX Designer'}</code></td>
+                <td><code>{'UI/UX Designer', 'Presenter'}</code> detected</td>
+                <td><span class="pill-pass">PASS</span></td>
+              </tr>
+              <tr>
+                <td>3</td>
+                <td><strong>Boundary:</strong> 4 participants, minimum <code>team_size = 2</code></td>
+                <td>2 teams of size 2 generated</td>
+                <td>2 balanced teams of 2 members created</td>
+                <td><span class="pill-pass">PASS</span></td>
+              </tr>
+              <tr>
+                <td>4</td>
+                <td><strong>Special:</strong> Team violating <code>lock_apart</code> tuple rule</td>
+                <td><code>check_lock_rules()</code> returns <code>False</code></td>
+                <td>Valid passed (<code>True</code>); conflict rejected (<code>False</code>)</td>
+                <td><span class="pill-pass">PASS</span></td>
+              </tr>
+              <tr>
+                <td>5</td>
+                <td><strong>Invalid:</strong> Out-of-bounds quiz score (<code>communication = 1.5</code>)</td>
+                <td>Descriptive range validation error</td>
+                <td><code>"Quiz score for 'communication' must be between 0.0 and 1.0."</code></td>
+                <td><span class="pill-pass">PASS</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Section 12: Contributors & Roadmap -->
+      <section id="team" class="doc-section" data-sec>
+        <h2 class="sec-h">Contributors &amp; Future Roadmap</h2>
+        <p class="lead-p">
+          Developed at <strong>Bennett University</strong> &mdash; School of Computer Science Engineering and Technology (<code>2026CSAE100</code>, Batch <code>S-33</code>, Academic Year <code>2026&ndash;27</code>).
+        </p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Student Name</th>
+                <th>Enrollment No.</th>
+                <th>Role</th>
+                <th>Owned Modules &amp; Deliverables</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Aditi</strong></td>
+                <td><code>S26CSEU2297</code></td>
+                <td>Team Lead &amp; Architect</td>
+                <td><code>models.py</code>, <code>organizer.py</code>, <code>seed_data.py</code>, Report Sec. 1, 2, 4</td>
+              </tr>
+              <tr>
+                <td><strong>Shubham Choudhary</strong></td>
+                <td><code>S26CSEU2333</code></td>
+                <td>Storage &amp; Psychometrics</td>
+                <td><code>storage.py</code>, <code>quiz.py</code>, Report Sec. 3, 5 (I/O &amp; Exceptions)</td>
+              </tr>
+              <tr>
+                <td><strong>Ayman Khan</strong></td>
+                <td><code>S26CSEU2348</code></td>
+                <td>UX &amp; Input Validation</td>
+                <td><code>profiles.py</code>, <code>main.py</code>, <code>ui_utils.py</code>, Report Sec. 5</td>
+              </tr>
+              <tr>
+                <td><strong>Sargam Singh</strong></td>
+                <td><code>S26CSEU2289</code></td>
+                <td>Analytics &amp; Set Math</td>
+                <td><code>analysis.py</code>, Report Sec. 5 (Collections) &amp; 6</td>
+              </tr>
+              <tr>
+                <td><strong>Janya Suri</strong></td>
+                <td><code>S26CSEU2290</code></td>
+                <td>Matching &amp; Verification</td>
+                <td><code>matching.py</code>, <code>test_northspire.py</code>, Report Sec. 6 &amp; 8</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 class="sub-h">Future Improvements</h3>
+        <div class="card-grid">
+          <div class="card">
+            <div class="card-kicker">Phase 02</div>
+            <h4>Interactive Web Dashboard</h4>
+            <p>Expose the matching and gap analysis engine via a browser UI for live hackathon check-ins and drag-and-drop team overrides.</p>
+          </div>
+          <div class="card">
+            <div class="card-kicker">Phase 03</div>
+            <h4>Post-Hackathon Weight Tuning</h4>
+            <p>Feed post-event judging outcomes and participant satisfaction surveys back into trait and skill scoring weights.</p>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+  </div>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span><strong>NorthSpire</strong> &mdash; Bennett University | Computational Thinking and Programming (<code>2026CSAE100</code>) | Batch S-33</span>
+      <span><a href="NorthSpire%20Project%20Report.pdf" target="_blank" rel="noopener">Project Report (.pdf)</a> &bull; <a href="#overview">Back to top</a></span>
+    </div>
+  </footer>
+
+  <!-- Command Palette Search Modal -->
+  <div id="search-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="Search documentation">
+    <div class="modal-box">
+      <div class="modal-input-wrap">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+        </svg>
+        <input id="search-input" type="text" placeholder="Search modules, functions, scoring, tests..." autocomplete="off">
+        <span class="kbd">Esc</span>
+      </div>
+      <div id="search-results" class="modal-results"></div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
